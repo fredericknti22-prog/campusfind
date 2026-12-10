@@ -982,6 +982,9 @@ test('search visibility: robots points to the sitemap, sitemap lists live listin
   const id = idOf(loc);
   listingsRepo.invalidate();
 
+  const gsc = await new Client().get('/google8f47072f507c2d8b.html');
+  assert.equal(gsc.status, 200);
+  assert.equal(gsc.text, 'google-site-verification: google8f47072f507c2d8b.html');
   const robots = await new Client().get('/robots.txt');
   assert.match(robots.headers.get('content-type') || '', /text\/plain/);
   assert.match(robots.text, /Disallow: \/admin/);

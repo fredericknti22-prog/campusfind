@@ -57,6 +57,8 @@ router.get('/lost-found', async (req, res) => {
   });
 });
 router.get('/robots.txt', (req, res) => res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(require('../views/seo').robots(req)));
+// Google Search Console ownership proof for https://campusfind-ruby.vercel.app/ (keep it, or the property loses verification).
+router.get('/google8f47072f507c2d8b.html', (req, res) => res.type('text/html').set('Cache-Control', 'public, max-age=86400').send('google-site-verification: google8f47072f507c2d8b.html'));
 router.get('/.well-known/security.txt', (req, res) => {
   const config = require('../config');
   const expires = new Date(Date.now() + 180 * 86_400_000).toISOString();
