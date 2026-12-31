@@ -1,6 +1,7 @@
 'use strict';
 /** Paid promotions: pricing, Paystack checkout (scripted, no network), webhook, manual payment, refunds. */
 process.env.NODE_ENV = 'test';
+process.env.PAYMENTS = 'on'; // these tests cover the payment pages, which are hidden unless PAYMENTS=on
 process.env.PHOTOS_ENABLED = 'false';
 process.env.PAYSTACK_SECRET_KEY = 'sk_test_unit_secret';
 process.env.MANUAL_PAYMENT_INSTRUCTIONS = 'Send Mobile Money to 024 000 0000 (CampusFind).';

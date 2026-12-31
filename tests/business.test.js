@@ -1,6 +1,7 @@
 'use strict';
 /** Business and Lost & Found: the built-in category migration, the two dedicated pages and their filters. */
 process.env.NODE_ENV = 'test';
+process.env.PAYMENTS = 'on'; // these tests cover the payment pages, which are hidden unless PAYMENTS=on
 process.env.PHOTOS_ENABLED = 'false';
 process.env.GCLOUD_PROJECT = process.env.GCLOUD_PROJECT || 'demo-campusfind';
 process.env.FIREBASE_PROJECT_ID = process.env.GCLOUD_PROJECT;

@@ -18,6 +18,9 @@ const { requireLogin, requireActive, verifyCsrf, loadListingForOwner, isStaff } 
 const { rateLimit } = require('../lib/security');
 const { isFeaturedNow } = require('../views/components');
 
+// While payments are hidden (PAYMENTS not 'on'), Business listings publish like any other listing: nobody could pay.
+const bizNeedsPay = () => Boolean(require('../config').payments.visible);
+
 const router = express.Router();
 
 function gate(req, res, next) {
@@ -211,7 +214,8 @@ router.post('/listings/new', requireLogin, requireActive, createLimiter, uploadP
   const isBusiness = (cats.find((c) => c.category_id === v.category_id) || {}).slug === 'business';
   const wantsLive = req.body.intent !== 'draft';
   // Business listings only go live after a paid Business advertisement
-  const publish = wantsLive && !isBusiness;
+  const gated = isBusiness && bizNeedsPay();
+  const publish = wantsLive && !gated;
   const now = Date.now();
   const imgs = await storeImages(staged.images, 0);
   const listing = await listings.create({
@@ -219,12 +223,12 @@ router.post('/listings/new', requireLogin, requireActive, createLimiter, uploadP
     price_type: v.price_type, price_cents: v.price_cents, location: v.location, contact: v.contact, business_type: v.business_type,
     status: publish ? 'active' : 'draft', created_at: now, updated_at: now, published_at: publish ? now : null,
     images: imgs, cover: imgs[0] ? imgs[0].filename : null,
-    ...(isBusiness ? { requires_payment: true, awaiting_payment: wantsLive } : {}),
+    ...(gated ? { requires_payment: true, awaiting_payment: wantsLive } : {}),
   });
   await audit({ actor: req.user, action: 'listing.create', entityType: 'listing', entityId: listing.listing_id, ip: req.ip });
   if (publish) await flagIfSuspicious(listing, v);
   if (publish) await require('../services/alerts').onListingLive(listing.listing_id);
-  if (isBusiness && wantsLive) {
+  if (gated && wantsLive) {
     const payments = require('../services/payments');
     // a payment already made from the Pricing page (business or premium) is used straight away
     const credit = (await require('../repo/orders').byUser(req.user.user_id)).find((o) => o.status === 'paid' && o.needs_listing && ['business', 'premium'].includes(o.product));
@@ -321,7 +325,7 @@ router.post('/listings/:id/edit', requireLogin, loadListingForOwner, uploadParse
   const bizCat = (cats.find((c) => c.category_id === v.category_id) || {}).slug === 'business';
   const paidUp = Number(listing.promo_until) > Date.now();
   let needsPayment = false;
-  if (bizCat && status === 'active' && listing.status !== 'active' && !paidUp) { status = listing.status === 'closed' ? 'closed' : 'draft'; needsPayment = true; }
+  if (bizCat && bizNeedsPay() && status === 'active' && listing.status !== 'active' && !paidUp) { status = listing.status === 'closed' ? 'closed' : 'draft'; needsPayment = true; }
 
   if (Object.keys(errors).length) {
     return res.status(400).render('listingForm', { l: { ...v, listing_id: listing.listing_id, status: listing.status }, categories: cats, errors, images: existing, isEdit: true });
@@ -359,7 +363,7 @@ router.post('/listings/:id/renew', requireLogin, loadListingForOwner, async (req
   const fresh = require('../services/freshness');
   const [l] = await listings.hydrate([req.listing]);
   // renewing never puts a Business listing back up for free: it needs a paid Business advertisement
-  if (l.cat_slug === 'business' && !(Number(l.promo_until) > Date.now())) {
+  if (l.cat_slug === 'business' && bizNeedsPay() && !(Number(l.promo_until) > Date.now())) {
     await listings.update(l.listing_id, { requires_payment: true, awaiting_payment: true });
     req.flash('info', 'Business listings go live once the Business advertisement is paid.');
     return res.redirect(`/listings/${l.listing_id}/promote`);
@@ -385,7 +389,7 @@ router.post('/listings/:id/status', requireLogin, loadListingForOwner, async (re
   const now = Date.now();
   {
     const c = (await categories.all()).find((x) => x.category_id === req.listing.category_id);
-    if (next === 'active' && c && c.slug === 'business' && !(Number(req.listing.promo_until) > now)) {
+    if (next === 'active' && c && c.slug === 'business' && bizNeedsPay() && !(Number(req.listing.promo_until) > now)) {
       await listings.update(req.listing.listing_id, { requires_payment: true, awaiting_payment: true });
       req.flash('info', 'Business listings go live once the Business advertisement is paid.');
       return res.redirect(`/listings/${req.listing.listing_id}/promote`);

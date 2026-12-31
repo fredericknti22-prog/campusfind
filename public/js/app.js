@@ -512,7 +512,7 @@ document.addEventListener('click', function (e) {
 /* Get-the-app nudge (phones, browser not installed app, not dismissed in the last 30 days) and the chat hint */
 (function () {
   var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  var phone = window.matchMedia('(max-width: 760px)').matches && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+  var phone = window.matchMedia('(max-width: 780px)').matches && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
   var installed = document.querySelector('[data-installed]'); if (installed && standalone) installed.hidden = false;
   var nudge = document.querySelector('[data-app-nudge]');
   var KEY = 'cf-app-nudge';

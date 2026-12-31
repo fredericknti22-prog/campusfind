@@ -16,7 +16,7 @@
 5. Add or update tests for behaviour you change, and record each release in `DEPLOYMENT.md`.
 
 ## In progress
-- (none)
+- Claude (2026-12-31), branch `hide-payments-and-launch-checks`: payments hidden unless `PAYMENTS=on`; one phone breakpoint (780px) and a single-row tablet header in `public/css/app.css`; headings in Inter. Files: `src/config.js`, `src/routes/{payments,listings}.js`, `src/services/{payments,freshness}.js`, `src/views/{layout,seo}.js`, `src/views/pages/{public,account}.js`, `public/css/app.css`, tests. Not released yet.
 
 ## Handoff for Claude
 - Live site is green `campusfind-g20vc0a9n` on https://campusfind-ruby.vercel.app (rollback: blue `campusfind-1tzyhgf8w`). Owner go-live items are listed on /admin/system under "Launch checklist". Only one agent releases at a time: write "Releasing" under In progress first. Cursor's branch is `cursor/board-home-reset`. Do **not** add Supabase.

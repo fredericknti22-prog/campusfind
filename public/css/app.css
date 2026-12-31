@@ -1183,7 +1183,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shad
 }
 
 /* ---- phones ---- */
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   :root { --hdr-h: 0px; }
   .cf-header { position: static; }
   .cf-header__bar { flex-wrap: wrap; gap: 8px 10px; min-height: 0; padding-block: 10px 4px; }
@@ -1223,7 +1223,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shad
 /* listing page: the photo must not push the price and title below the fold on phones */
 .gallery__hero { width: 100%; aspect-ratio: 4 / 3; max-height: 520px; object-fit: cover; display: block; }
 .gallery__ph { aspect-ratio: 4 / 3; max-height: 420px; }
-@media (max-width: 760px) { .gallery__hero { max-height: 300px; } .gallery__ph { max-height: 220px; } }
+@media (max-width: 780px) { .gallery__hero { max-height: 300px; } .gallery__ph { max-height: 220px; } }
 /* saved listings */
 .save-form { margin-top: 12px; }
 .btn.is-saved { background: var(--brand-l); color: var(--brand-d); border-color: transparent; }
@@ -1236,7 +1236,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shad
 .grid > *, .grid--results > * { min-width: 0; }
 .saved-item { min-width: 0; }
 .saved-item .btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: 6px; }
-@media (max-width: 760px) { .saved-item .btn { font-size: .82rem; padding-inline: 8px; } }
+@media (max-width: 780px) { .saved-item .btn { font-size: .82rem; padding-inline: 8px; } }
 /* accessibility: control outlines need 3:1 contrast against their surface (WCAG 1.4.11). Measured: 3.2 to 3.5 light, 4.2 to 4.6 dark. */
 :root { --field-border: #7C8AA0; }
 [data-theme="dark"] { --field-border: #6F7FA0; }
@@ -1474,7 +1474,7 @@ a { color: var(--brand); }
   .band { grid-template-columns: 1fr; padding: 26px; }
   .steps { grid-template-columns: 1fr; }
 }
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   .cf-hero::before { background: radial-gradient(240px 180px at 100% 100%, rgba(255, 183, 3, .22), transparent 70%), radial-gradient(220px 160px at 0% 100%, rgba(236, 72, 153, .2), transparent 70%); }
   .spot { grid-template-columns: 1fr; }
   .spot__card { padding: 18px; }
@@ -1633,7 +1633,7 @@ a { color: var(--brand); }
   .help-grid { grid-template-columns: 1fr; }
   .help-chat { order: -1; }
 }
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   .chatwrap { grid-template-columns: 1fr; border-radius: 14px; min-height: 0; }
   .chatwrap--open .chat-side { display: none; }
   .chatwrap--list .chat-main { display: none; }
@@ -1643,7 +1643,7 @@ a { color: var(--brand); }
   .chat-list { max-height: none; }
 }
 .chat-head--help .chat-head__who p { white-space: normal; }
-@media (max-width: 760px) { .chat-log { flex: none; height: max(220px, calc(100dvh - 560px)); min-height: 0; } .chat-reply { padding-bottom: 16px; } }
+@media (max-width: 780px) { .chat-log { flex: none; height: max(220px, calc(100dvh - 560px)); min-height: 0; } .chat-reply { padding-bottom: 16px; } }
 .bubble--auto, .bubble--me.bubble--auto { background: var(--paper-2); color: var(--ink); border: 1px dashed var(--line-strong); }
 .bubble--me.bubble--auto .bubble__meta { color: var(--ink-3); }
 
@@ -1742,9 +1742,9 @@ html[data-panel-target="right"]::after { right: 0; }
   .sp-collapse, .sp-grip { display: none; }
   .cf-menu-btn { display: inline-grid; }
 }
-@media (max-width: 760px) { :root { --hdr-h: 0px; } }
+@media (max-width: 780px) { :root { --hdr-h: 0px; } }
 @media (prefers-reduced-motion: reduce) { .side-panel, body.cf.has-panel { transition: none; } }
-@media (max-width: 760px) { .cf-menu-btn { order: 0; } }
+@media (max-width: 780px) { .cf-menu-btn { order: 0; } }
 
 /* ---- visible disclaimers ---- */
 .disclaimer-note { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink-2); font-size: .86rem; line-height: 1.5; }
@@ -1988,7 +1988,7 @@ body.cf.has-panel { background: transparent; }
 .aw-guest__faq .icon { width: 14px; height: 14px; }
 [data-theme="dark"] .aw-fab, [data-theme="dark"] .aw-head { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
 [data-theme="dark"] .aw-msg--me p, [data-theme="dark"] .aw-send { background: #2563eb; }
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   .aw { right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); }
   .aw-fab { width: 54px; height: 54px; }
   .aw-panel { position: fixed; inset: auto 8px calc(148px + env(safe-area-inset-bottom)) 8px; width: auto; height: min(560px, calc(100dvh - 220px)); }
@@ -2036,7 +2036,7 @@ body.cf.has-panel { background: transparent; }
 .manage__thumb .icon { width: 26px; height: 26px; }
 .manage__main { flex: 1; min-width: 0; }
 .manage__title { overflow-wrap: anywhere; }
-@media (max-width: 760px) { .manage__row { flex-wrap: wrap; } .manage__thumb { width: 52px; height: 52px; } .manage__actions { width: 100%; } }
+@media (max-width: 780px) { .manage__row { flex-wrap: wrap; } .manage__thumb { width: 52px; height: 52px; } .manage__actions { width: 100%; } }
 
 .seller { flex-wrap: wrap; }
 .seller__more { width: 100%; justify-content: center; }
@@ -2315,10 +2315,10 @@ main { padding-top: 22px; }
 .aw { right: 20px; bottom: 20px; }
 .aw-fab { width: 50px; height: 50px; box-shadow: 0 10px 24px -8px rgba(29, 78, 216, .55), 0 2px 5px rgba(15, 23, 42, .15); }
 .aw-fab .icon { width: 22px; height: 22px; }
-@media (max-width: 760px) { .aw { right: 14px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); } .aw-fab { width: 46px; height: 46px; } }
+@media (max-width: 780px) { .aw { right: 14px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); } .aw-fab { width: 46px; height: 46px; } }
 
 /* --- phones: slimmer header --- */
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   .cf-header__bar { min-height: 0; padding-block: 8px; }
   .cf-search { max-width: none; }
 }
@@ -2355,7 +2355,7 @@ main { padding-top: 22px; }
 
 /* ===== Phones: no zoom-on-tap, readable red buttons in dark mode ===== */
 /* iPhones zoom the whole page when a field's text is under 16px; keep every field at 16px on touch screens. */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 780px), (pointer: coarse) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea,
   .cf-search input[type="search"] { font-size: 16px !important; }
 }
@@ -2367,7 +2367,7 @@ main { padding-top: 22px; }
 /* Status filters (Open, Pending, ...) are links inside .segmented: one swipeable row of pills, never a tall column. */
 .segmented > .seg { display: inline-flex; align-items: center; width: auto; flex: none; padding: 7px 14px; border: 0; background: none; border-radius: 999px; white-space: nowrap; }
 .segmented > .seg.is-active { background: var(--card); color: var(--ink); box-shadow: var(--shadow-1); }
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   .segmented { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .segmented::-webkit-scrollbar { display: none; }
 }
@@ -2476,7 +2476,7 @@ main { padding-top: 22px; }
   --shadow-2: 0 12px 28px rgba(21, 101, 192, .12);
   --focus: #fdb913;
   --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* self-hosted: no third-party font requests */
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; /* system serifs: same feel, nothing downloaded from other sites */
+  --font-display: var(--font); /* headings use the self-hosted Inter too: system serifs fell back to Times New Roman on Android, Linux and many Windows PCs */
   --hdr-h: 72px;
 }
 [data-theme="dark"] {
@@ -2716,7 +2716,7 @@ h2, .section__head h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
 /* ==========================================================================
    Phone-first polish — thumb reach, 44px targets, less chrome, no iOS zoom
    ========================================================================== */
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   :root { --hdr-h: 0px; --phone-pad: 16px; --tabbar-h: 64px; }
 
   .wrap, .wrap--wide { width: min(1160px, 100% - (var(--phone-pad) * 2)); }
@@ -2926,7 +2926,7 @@ h2, .section__head h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
   border-bottom: 1px solid var(--line);
 }
 .mast__brand {
-  margin: 0 0 6px; font-family: var(--font-display, Georgia, serif);
+  margin: 0 0 6px; font-family: var(--font-display, var(--font));
   font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; color: var(--brand-d); letter-spacing: -.02em;
 }
 .mast h1 {
@@ -3017,7 +3017,7 @@ h2, .section__head h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
   .rail-card--stack, .rail-card--cta { grid-column: 1 / -1; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 780px) {
   .catstrip { top: 0; position: relative; } /* phone: strip scrolls with page; header stays sticky */
   .catstrip__inner { padding-block: 8px; gap: 6px; }
   .catstrip__chip { min-height: 40px; padding: 0 12px; font-size: .84rem; }
@@ -3053,3 +3053,42 @@ input[type="file"]::file-selector-button {
 input[type="file"]:hover::file-selector-button { background: var(--brand-d); border-color: var(--brand-d); }
 input[type="file"]:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .uploader input[type="file"] { padding: 12px; }
+
+/* ==========================================================================
+   Every screen size, one layout (2026-12-31)
+   Phones: up to 780px (one breakpoint everywhere; 760 and 780 used to disagree, so 761-780px got half a phone
+   layout: a two-row header and a full-width yellow Post block in the tab bar). Tablets and small laptops:
+   781-1000px get a single-row header. Computers: 1001px and up, unchanged.
+   ========================================================================== */
+h1, h2, .section__head h2, .page-head h1, .footer-h, .mast__brand { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
+.empty h2 { font-size: 1.15rem; }
+
+@media (min-width: 781px) and (max-width: 1000px) {
+  .cf-header__bar {
+    display: grid; flex-wrap: nowrap;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "menu brand search actions";
+    align-items: center; column-gap: 12px; row-gap: 0;
+    min-height: 64px; padding-block: 10px;
+  }
+  .cf-menu-btn { grid-area: menu; }
+  .cf-header .brand { grid-area: brand; justify-self: start; margin: 0; }
+  .cf-search { grid-area: search; order: unset; width: 100%; max-width: none; min-width: 0; }
+  .cf-actions { grid-area: actions; justify-self: end; margin-left: 0; order: unset; flex-wrap: nowrap; }
+  .catstrip { top: 64px; }
+  .tabbar { display: none; }
+}
+
+/* Phones: Post in the tab bar is always the round button, never a full-width block */
+@media (max-width: 780px) {
+  .tabbar .tab--post { background: var(--accent); color: var(--on-accent); justify-self: center; }
+  img, video, iframe { max-width: 100%; }
+}
+/* Very small phones (320-360px): keep the header and tab bar from crowding */
+@media (max-width: 360px) {
+  .cf-actions { gap: 4px; }
+  .cf-actions .icon-btn, .cf-actions .account-pill, .cf-menu-btn { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  .tab { font-size: .62rem; }
+}
+/* No sideways scrolling on any page */
+html, body.cf { overflow-x: clip; }

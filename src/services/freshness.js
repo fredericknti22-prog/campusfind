@@ -5,6 +5,7 @@
  * and the owner can renew it in one tap. Business listings and listings with a running paid promotion never expire.
  * Runs lazily (at most every 10 minutes) when Browse or the home page is opened, because the free hosting plan has no cron.
  */
+const config = require('../config');
 const listings = require('../repo/listings');
 const { col } = require('../store');
 const { notify } = require('./notify');
@@ -35,7 +36,7 @@ async function sweep({ force = false, now = Date.now() } = {}) {
     for (const l of await listings.hydrate(raw)) {
       // Business listings are only public while a Business advertisement is paid. One that was never paid (including
       // listings from before payment was required) or whose paid period has ended is closed until the owner pays.
-      if (l.cat_slug === 'business' && !(Number(l.promo_until) > now)) {
+      if (l.cat_slug === 'business' && config.payments.visible && !(Number(l.promo_until) > now)) {
         const everPaid = Number(l.promo_until) > 0;
         await listings.update(l.listing_id, { status: 'closed', outcome: 'unpaid', requires_payment: true, awaiting_payment: true, updated_at: now });
         await notify(l.owner_id, everPaid

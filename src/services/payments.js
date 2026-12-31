@@ -251,4 +251,7 @@ async function expireStale({ force = false, now = Date.now() } = {}) {
   }
 }
 
-module.exports = { applyToListing, STALE_DAYS, expireStale, PRODUCTS, productList, onlinePaymentsOn, money, createOrder, initializeCheckout, confirmWithProvider, fulfil, revoke, validSignature, setPaystackClient };
+/** True when members can see and use Pricing, Promote and My orders (PAYMENTS=on). */
+const shown = () => Boolean(P.visible);
+
+module.exports = { shown, applyToListing, STALE_DAYS, expireStale, PRODUCTS, productList, onlinePaymentsOn, money, createOrder, initializeCheckout, confirmWithProvider, fulfil, revoke, validSignature, setPaystackClient };

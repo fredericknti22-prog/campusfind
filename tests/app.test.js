@@ -7,6 +7,7 @@
  * Run: npm test   (starts the emulators, runs this file, shuts them down)
  */
 process.env.NODE_ENV = 'test';
+process.env.PAYMENTS = 'on'; // these tests cover the payment pages, which are hidden unless PAYMENTS=on
 process.env.GCLOUD_PROJECT = process.env.GCLOUD_PROJECT || 'demo-campusfind';
 process.env.FIREBASE_PROJECT_ID = process.env.GCLOUD_PROJECT;
 process.env.FIREBASE_STORAGE_BUCKET = process.env.FIREBASE_STORAGE_BUCKET || `${process.env.GCLOUD_PROJECT}.appspot.com`;

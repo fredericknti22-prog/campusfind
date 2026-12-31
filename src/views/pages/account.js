@@ -160,7 +160,7 @@ function listingForm(req, { l = {}, categories, errors = {}, images = [], isEdit
         </div>
 
         ${(() => { const biz = categories.find((c) => c.slug === 'business'); const P = config.payments; const m = require('../../services/payments').money;
-          return biz ? html`<div class="banner banner--warn pay-notice" data-show-when="category_id=${biz.category_id}" hidden>${icon('store')}<div>
+          return biz && P.visible ? html`<div class="banner banner--warn pay-notice" data-show-when="category_id=${biz.category_id}" hidden>${icon('store')}<div>
             <strong>Business listings need payment before they go live.</strong> After you fill this in, you pay for a Business advertisement (${m(P.prices.business)} for ${P.businessDays} days, or Premium ${m(P.prices.premium)}). Your listing goes live as soon as payment is confirmed, and you get the Pro seller perks.</div></div>` : ''; })()}
         ${field({ name: 'business_type', label: 'Type of business', as: 'select', value: l.business_type || '',
           options: [['', 'Not a business'], ...require('../../lib/businessTypes').TYPES.map((t) => [t.key, t.label])],
@@ -233,7 +233,7 @@ function myListings(req, { items, stats = null }) {
   return page(req, {
     title: 'My listings', active: 'mine',
     body: html`
-      <div class="page-head"><div><h1>My listings</h1><p class="muted">Manage what you have posted.</p>${stats ? '' : html`<p class="small pro-teaser">${icon('star')} Pro sellers see views, saves and chats for every listing. <a href="/pricing">See plans</a></p>`}</div>
+      <div class="page-head"><div><h1>My listings</h1><p class="muted">Manage what you have posted.</p>${stats || !config.payments.visible ? '' : html`<p class="small pro-teaser">${icon('star')} Pro sellers see views, saves and chats for every listing. <a href="/pricing">See plans</a></p>`}</div>
         <a class="btn btn--primary" href="/listings/new">${icon('plus')} New listing</a></div>
       ${items.length
         ? html`<ul class="manage">${items.map((l) => html`<li class="card manage__row">
@@ -242,7 +242,7 @@ function myListings(req, { items, stats = null }) {
               <p class="manage__title"><a href="/listings/${l.listing_id}">${l.title}</a> ${fresh.isExpired(l) ? html`<span class="badge badge--expired">Expired</span>` : require('../../lib/deals').isSold(l) ? html`<span class="badge badge--sold">Sold</span>` : badge(l.status)}</p>
               <p class="muted small">${l.cat_name} · ${priceLabel(l) || 'No price'} · updated ${timeAgo(l.updated_at)}</p>
               ${stats ? html`<p class="small manage__stats">${icon('eye')} ${l.views || 0} views · ${icon('bookmark')} ${(stats.get(Number(l.listing_id)) || {}).saves || 0} saves · ${icon('chat')} ${(stats.get(Number(l.listing_id)) || {}).chats || 0} chats</p>` : ''}
-              ${l.awaiting_payment ? html`<p class="small manage__fresh is-due">${icon('store')} Waiting for payment. <a href="/listings/${l.listing_id}/promote">Pay to publish</a></p>` : ''}
+              ${l.awaiting_payment && config.payments.visible ? html`<p class="small manage__fresh is-due">${icon('store')} Waiting for payment. <a href="/listings/${l.listing_id}/promote">Pay to publish</a></p>` : ''}
               ${l.status === 'active' && !fresh.exempt(l) ? html`<p class="small manage__fresh${fresh.canRenew(l) ? ' is-due' : ''}">${icon('clock')} Live until ${dayLabel(fresh.liveUntil(l))}</p>` : ''}
               ${fresh.isExpired(l) ? html`<p class="small manage__fresh is-due">${icon('clock')} Hidden from Browse since ${dayLabel(l.expired_at || l.updated_at)}. Still available? Renew it.</p>` : ''}
             </div>
@@ -250,7 +250,7 @@ function myListings(req, { items, stats = null }) {
               ${l.status === 'active' && require('../../lib/deals').soldLabel(l) ? html`<form method="post" action="/listings/${l.listing_id}/sold">${csrf(req)}${confirmBtn(html`${icon('check')} ${require('../../lib/deals').soldLabel(l)}`, 'btn--primary btn--sm', l.reserved_for ? 'Mark this as sold to the buyer you reserved it for? The listing closes and they are asked to review you.' : 'Mark this as sold? The listing closes and leaves Browse.')}</form>` : ''}
               ${l.reserved_for && l.status === 'active' ? html`<form method="post" action="/listings/${l.listing_id}/unreserve">${csrf(req)}<button class="btn btn--ghost btn--sm" type="submit">${icon('clock')} Reserved · make available</button></form>` : ''}
               ${fresh.canRenew(l) ? html`<form method="post" action="/listings/${l.listing_id}/renew">${csrf(req)}<button class="btn btn--primary btn--sm" type="submit">${icon('clock')} Renew for ${fresh.LIVE_DAYS} days</button></form>` : ''}
-              ${l.status === 'active' ? html`<a class="btn btn--ghost btn--sm" href="/listings/${l.listing_id}/promote">${icon('star')} Promote</a>` : ''}
+              ${l.status === 'active' && config.payments.visible ? html`<a class="btn btn--ghost btn--sm" href="/listings/${l.listing_id}/promote">${icon('star')} Promote</a>` : ''}
               <a class="btn btn--ghost btn--sm" href="/listings/${l.listing_id}/edit">${icon('edit')} Edit</a>
               ${l.status === 'active' && l.cat_slug === 'lost-found'
                 ? html`<form method="post" action="/listings/${l.listing_id}/status">${csrf(req)}

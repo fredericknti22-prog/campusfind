@@ -6,6 +6,9 @@ const { isStaff } = require('../middleware/auth');
 const settings = require('../services/settings');
 const { isCandidate, liveHost } = require('../lib/deployEnv');
 
+/** Payments are hidden from members unless PAYMENTS=on (see config.payments.visible). */
+const payShown = () => Boolean(config.payments.visible);
+
 /**
  * Versioned asset URLs ("/css/app.css?v=<content hash>"). A changed file gets a new address, so browsers, the CDN and
  * the offline service worker can never pair new pages with an old stylesheet or script.
@@ -56,7 +59,7 @@ function sidePanel(req, active) {
       ${nav('browse', '/browse', 'search', 'Browse')}
       ${nav('business', '/business', 'store', 'Business')}
       ${nav('lostfound', '/lost-found', 'compass', 'Lost & found')}
-      ${nav('pricing', '/pricing', 'tag', 'Pricing')}
+      ${payShown() ? nav('pricing', '/pricing', 'tag', 'Pricing') : ''}
       ${nav('help', '/help', 'shield', 'Help & support')}
     </nav>
     ${u ? html`<nav class="sp-group" aria-label="Your account">
@@ -66,7 +69,7 @@ function sidePanel(req, active) {
       ${item('/saved', req.path === '/saved', 'bookmark', 'Saved')}
       ${item('/alerts', req.path === '/alerts', 'bell', 'Search alerts')}
       ${nav('mine', '/my/listings', 'list', 'My listings')}
-      ${item('/orders', req.path === '/orders', 'tag', 'My orders')}
+      ${payShown() ? item('/orders', req.path === '/orders', 'tag', 'My orders') : ''}
       ${nav('assistant', '/assistant', 'star', 'Assistant')}
       ${isStaff(u) ? nav('admin', '/admin', 'lock', 'Admin area') : ''}
     </nav>` : ''}
@@ -108,7 +111,7 @@ function categoryStrip(req) {
         const here = pageFor[c.slug] ? req.path === href : onBrowse && curCat === c.slug;
         return chip(href, here, c.name, c.icon || 'tag');
       })}
-      ${chip('/pricing', req.path === '/pricing', 'Pricing', 'tag')}
+      ${payShown() ? chip('/pricing', req.path === '/pricing', 'Pricing', 'tag') : ''}
       ${chip('/help', req.path === '/help', 'Help', 'shield')}
     </div>
     <button class="catstrip__nav catstrip__nav--next" type="button" aria-label="Show more categories" hidden>${icon('chevronRight')}</button>
@@ -153,7 +156,7 @@ function header(req, active = '') {
                 <a href="/messages">${icon('mail')} Chats</a>
                 <a href="/help">${icon('shield')} Help &amp; support</a>
                 <a href="/assistant">${icon('star')} Assistant</a>
-                <a href="/orders">${icon('tag')} My orders</a>
+                ${payShown() ? html`<a href="/orders">${icon('tag')} My orders</a>` : ''}
                 <a href="/notifications">${icon('bell')} Notifications</a>
                 <a href="/app">${icon('plus')} Get the app</a>
                 <a href="/profile">${icon('edit')} Edit profile</a>
@@ -181,7 +184,7 @@ function bottomNav(req, active) {
     ${item('/', 'home', 'home', 'Home')}
     ${item('/browse', 'browse', 'search', 'Browse')}
     <a href="${u ? '/listings/new' : '/register'}" class="tab tab--post" aria-label="Post a listing"><span class="tab__icon">${icon('plus')}</span><span class="tab__label">Post</span></a>
-    ${u ? item('/messages', 'messages', 'mail', 'Chats') : item('/pricing', 'pricing', 'tag', 'Pricing')}
+    ${u ? item('/messages', 'messages', 'mail', 'Chats') : payShown() ? item('/pricing', 'pricing', 'tag', 'Pricing') : item('/lost-found', 'lostfound', 'compass', 'Lost')}
     ${item(u ? '/profile' : '/login', 'profile', 'user', u ? 'Me' : 'Sign in')}
   </nav>`;
 }
@@ -196,11 +199,11 @@ function footer() {
       </div>
       <div>
         <h2 class="footer-h">Explore</h2>
-        <ul class="plain"><li><a href="/browse">Browse listings</a></li><li><a href="/business">Business directory</a></li><li><a href="/lost-found">Lost &amp; found</a></li><li><a href="/listings/new">Publish a listing</a></li><li><a href="/rules">Community rules</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/whats-new">What's new</a></li><li><a href="/app">Get the app</a></li><li><a href="/help">Help &amp; support</a></li></ul>
+        <ul class="plain"><li><a href="/browse">Browse listings</a></li><li><a href="/business">Business directory</a></li><li><a href="/lost-found">Lost &amp; found</a></li><li><a href="/listings/new">Publish a listing</a></li><li><a href="/rules">Community rules</a></li>${payShown() ? html`<li><a href="/pricing">Pricing</a></li>` : ''}<li><a href="/whats-new">What's new</a></li><li><a href="/app">Get the app</a></li><li><a href="/help">Help &amp; support</a></li></ul>
       </div>
       <div>
         <h2 class="footer-h">Legal</h2>
-        <ul class="plain"><li><a href="/terms">Terms of use</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/cookies">Cookie policy</a></li><li><a href="/data-protection">Data protection</a></li><li><a href="/business-terms">Seller &amp; business terms</a></li><li><a href="/refunds">Payments &amp; refunds</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><a href="/moderation">Moderation &amp; appeals</a></li><li><a href="/copyright">Copyright &amp; takedown</a></li></ul>
+        <ul class="plain"><li><a href="/terms">Terms of use</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/cookies">Cookie policy</a></li><li><a href="/data-protection">Data protection</a></li><li><a href="/business-terms">Seller &amp; business terms</a></li>${payShown() ? html`<li><a href="/refunds">Payments &amp; refunds</a></li>` : ''}<li><a href="/disclaimer">Disclaimer</a></li><li><a href="/moderation">Moderation &amp; appeals</a></li><li><a href="/copyright">Copyright &amp; takedown</a></li></ul>
       </div>
     </div>
     <p class="wrap cf-footer__disclaimer"><strong>Disclaimer:</strong> CampusFind is a directory. Listings, prices, hostels, food and businesses are posted by members and are not verified or endorsed by CampusFind, which is not a party to any deal between members. Not affiliated with any university unless stated. <a href="/disclaimer">Full disclaimer</a>.</p>

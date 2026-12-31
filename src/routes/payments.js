@@ -19,6 +19,13 @@ const orderLimiter = sharedRateLimit({
 });
 
 /* ----- public price list ----- */
+// While payments are hidden (PAYMENTS not 'on'), every member-facing payment page answers 404. Admin > Orders and the
+// Paystack webhook keep working so any order already in flight can still be settled or refunded by staff.
+router.use(['/pricing', '/listings/:id/promote', '/orders', '/pay/callback'], (req, res, next) => {
+  if (payments.shown()) return next();
+  return res.status(404).render('error', { status: 404, title: 'Page not found', message: 'We could not find that page.' });
+});
+
 router.get('/pricing', (req, res) => res.render('pricing', { products: payments.productList(), online: payments.onlinePaymentsOn() }));
 
 /* ----- pay first from the Pricing page; the listing is chosen after payment ----- */

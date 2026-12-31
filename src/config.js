@@ -62,6 +62,9 @@ module.exports = {
   // Online payment uses Paystack (cards and Mobile Money in Ghana). Without PAYSTACK_SECRET_KEY orders are paid
   // manually (for example by Mobile Money) and confirmed by an admin; see MANUAL_PAYMENT_INSTRUCTIONS.
   payments: {
+    // Payments are hidden from members until PAYMENTS=on (owner decision, 2026-12-31). The code stays; staff still see
+    // Admin > Orders. While hidden, Pricing, Promote and My orders are gone and Business listings publish for free.
+    visible: String(env.PAYMENTS || '').trim().toLowerCase() === 'on',
     paystackSecret: (env.PAYSTACK_SECRET_KEY || '').trim(),
     manualInstructions: (env.MANUAL_PAYMENT_INSTRUCTIONS || '').trim(),
     // The Mobile Money account members pay into when Paystack is off. Shown on the order page only.

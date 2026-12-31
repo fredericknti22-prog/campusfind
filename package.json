@@ -13,7 +13,7 @@
     "emulators": "firebase emulators:start --only auth,firestore,storage --project demo-campusfind",
     "start:emulated": "firebase emulators:exec --only auth,firestore,storage --project demo-campusfind \"node scripts/dev-emulated.js\"",
     "seed:demo": "node scripts/seed-demo.js",
-    "test": "firebase emulators:exec --only auth,firestore,storage --project demo-campusfind \"node --test --test-concurrency=1 tests/app.test.js tests/prod.test.js tests/photos-off.test.js tests/photos-firestore.test.js tests/ratelimit.test.js tests/features.test.js tests/payments.test.js tests/saved.test.js tests/business.test.js tests/security.test.js tests/chat.test.js tests/turnstile.test.js\"",
+    "test": "firebase emulators:exec --only auth,firestore,storage --project demo-campusfind \"node --test --test-concurrency=1 tests/app.test.js tests/prod.test.js tests/photos-off.test.js tests/photos-firestore.test.js tests/ratelimit.test.js tests/features.test.js tests/payments.test.js tests/saved.test.js tests/business.test.js tests/security.test.js tests/chat.test.js tests/turnstile.test.js tests/payments-hidden.test.js\"",
     "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes,storage",
     "deploy:hosting": "firebase deploy --only hosting",
     "check": "node scripts/check.js",

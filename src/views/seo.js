@@ -21,7 +21,7 @@ const STATIC = [
   ['/', 'daily', '1.0'], ['/browse', 'hourly', '0.9'], ['/business', 'daily', '0.8'], ['/lost-found', 'daily', '0.8'],
   ['/pricing', 'monthly', '0.5'], ['/help', 'monthly', '0.5'], ['/rules', 'monthly', '0.4'],
   ['/terms', 'yearly', '0.2'], ['/privacy', 'yearly', '0.2'], ['/refunds', 'yearly', '0.2'], ['/data-protection', 'yearly', '0.2'],
-];
+].filter(([p]) => p !== '/pricing' || config.payments.visible);
 
 /** Public pages, one Browse page per category, and every live listing (listings only when browsing is public). */
 function sitemap({ items, cats }) {

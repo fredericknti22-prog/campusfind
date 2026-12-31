@@ -7,6 +7,9 @@ const { isStaff } = require('../../middleware/auth');
 const { formatMoney: money } = require('../../lib/validate');
 const { TYPES: BUSINESS_TYPES } = require('../../lib/businessTypes');
 
+/** Payments are hidden from members unless PAYMENTS=on (see config.payments.visible). */
+const payShown = () => Boolean(config.payments.visible);
+
 /* ---------------------------------------------------------------- home */
 function home(req, d) {
   const u = req.user;
@@ -58,7 +61,7 @@ function home(req, d) {
               ? grid(d.latest)
               : html`<div class="empty">${icon('inbox', 'icon--xl')}<h2>No listings published</h2><p>Listings will appear here once members publish them.</p><a class="btn btn--primary" href="${u ? '/listings/new' : '/register'}">Publish a listing</a></div>`}
           </section>
-          ${section('h-feat', 'Featured', d.featured, ['/pricing', 'Promote yours'])}
+          ${section('h-feat', 'Featured', d.featured, payShown() ? ['/pricing', 'Promote yours'] : null)}
           ${section('h-biz', 'Local businesses', d.business, ['/business', 'Directory'])}
           ${section('h-lost', 'Lost and found', d.lostFound, ['/lost-found', 'Open board'])}
         </div>
@@ -175,17 +178,17 @@ function businessPage(req, { shops, spotlight, total, type, counts }) {
         <div class="band__text">
           <p class="eyebrow">${icon('store')} Business directory</p>
           <h1 id="h-biz-hero">Sell to every student on campus</h1>
-          <p class="band__lead">For hostel managers, food vendors, shop owners and anyone selling to students. Pay for a Business advertisement and your listing goes live as soon as the payment is confirmed, with Pro seller perks. Nothing is shown before then.</p>
+          <p class="band__lead">For hostel managers, food vendors, shop owners and anyone selling to students. ${payShown() ? 'Pay for a Business advertisement and your listing goes live as soon as the payment is confirmed, with Pro seller perks. Nothing is shown before then.' : 'Listing your business is free for now: publish it and it goes live straight away.'}</p>
           <p class="band__note">Selling here means you agree to the <a href="/business-terms">Seller &amp; business terms</a>. Businesses are listed by their owners and are not inspected or endorsed by CampusFind (<a href="/disclaimer">disclaimer</a>).</p>
           <div class="row row--wrap">
-            <a class="btn btn--accent" href="/listings/new?category=business">${icon('plus')} List your business · from ${money(P.prices.business)}</a>
-            <a class="btn btn--outline-light" href="/pricing">See prices</a>
+            <a class="btn btn--accent" href="/listings/new?category=business">${icon('plus')} List your business${payShown() ? html` · from ${money(P.prices.business)}` : ''}</a>
+            ${payShown() ? html`<a class="btn btn--outline-light" href="/pricing">See prices</a>` : ''}
           </div>
         </div>
         <ul class="band__facts">
           <li><strong data-count="${total}">${total}</strong><span>${total === 1 ? 'business' : 'businesses'} listed</span></li>
-          <li><strong>${money(P.prices.business)}</strong><span>Business advertisement, ${P.businessDays} days</span></li>
-          <li><strong>${money(P.prices.premium)}</strong><span>Premium with featured placement</span></li>
+          ${payShown() ? html`<li><strong>${money(P.prices.business)}</strong><span>Business advertisement, ${P.businessDays} days</span></li>
+          <li><strong>${money(P.prices.premium)}</strong><span>Premium with featured placement</span></li>` : html`<li><strong>Free</strong><span>to list your business for now</span></li>`}
         </ul>
       </section>
 
@@ -200,7 +203,7 @@ function businessPage(req, { shops, spotlight, total, type, counts }) {
       </section>
 
       ${spotlight.length ? html`<section class="section" aria-labelledby="h-biz-spot">
-        <div class="section__head"><h2 id="h-biz-spot">Promoted businesses</h2><a class="link-arrow" href="/pricing">Promote yours ${icon('arrow')}</a></div>
+        <div class="section__head"><h2 id="h-biz-spot">Promoted businesses</h2>${payShown() ? html`<a class="link-arrow" href="/pricing">Promote yours ${icon('arrow')}</a>` : ''}</div>
         <div class="grid">${spotlight.map(listingCard)}</div></section>` : ''}
 
       <section class="section" aria-labelledby="h-biz-all">
@@ -369,7 +372,7 @@ function listingDetail(req, d) {
                   <input type="hidden" name="status" value="closed"><input type="hidden" name="outcome" value="returned">
                   <button class="btn btn--primary" type="submit">${icon('check')} Mark as returned</button></form>` : ''}
                 ${l.status === 'active' && require('../../lib/deals').soldLabel(l) ? html`<form method="post" action="/listings/${l.listing_id}/sold">${csrf(req)}<input type="hidden" name="back" value="listing">${require('../components').confirmBtn(html`${icon('check')} ${require('../../lib/deals').soldLabel(l)}`, 'btn--primary', 'Mark this as done? The listing closes and leaves Browse.')}</form>` : ''}
-                ${l.status === 'active' ? html`<a class="btn btn--ghost" href="/listings/${l.listing_id}/promote">${icon('star')} Promote</a>` : ''}
+                ${l.status === 'active' && payShown() ? html`<a class="btn btn--ghost" href="/listings/${l.listing_id}/promote">${icon('star')} Promote</a>` : ''}
                 <a class="btn btn--primary" href="/listings/${l.listing_id}/edit">${icon('edit')} Edit</a>
                 <a class="btn btn--ghost" href="/my/listings">Manage</a>
               </div>` : ''}
