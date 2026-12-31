@@ -99,5 +99,6 @@ can be wired in as a third, fully separate staging environment.
 | 2026-11-27 | blue | campusfind-hxyc99m7z | Category strip without a raw scrollbar (fades + arrows); styled photo picker (06c9e49) |
 | 2026-11-27 | green | campusfind-ghg02pgn5 | Browse: no empty gap above Sort by; home blue card subtitle contrast (02749ff) |
 | 2026-11-27 | blue | campusfind-1tzyhgf8w | Business listings hidden until the Business ad is paid, incl. old unpaid ones; renew/re-open loopholes closed (27c6fbc) |
-| 2026-12-10 | green (live) | campusfind-g20vc0a9n | Google Search Console ownership file at /google8f47072f507c2d8b.html (keep it); property verified, sitemap submitted (f65d2de) |
+| 2026-12-10 | green | campusfind-g20vc0a9n | Google Search Console ownership file at /google8f47072f507c2d8b.html (keep it); property verified, sitemap submitted (f65d2de) |
+| 2026-12-31 | live (no colour set) | campusfind-c2eclxc07 | Payments hidden unless PAYMENTS=on (Pricing, Promote, My orders 404; Business listings free); one phone breakpoint at 780px, single-row tablet header, Inter headings (794767a). Deployed from GitHub main via the Vercel API, not bg:stage; rollback target is green campusfind-g20vc0a9n |
 | 2026-11-20 | Render | dep-dc01p33m8hqs739a1d20 | `campusfind-6h5q` live on Firebase (`campusfind-baf86`): base64 `FIREBASE_SERVICE_ACCOUNT` + app env; `/healthz` ok; sitemap lists `/listings/7` |
